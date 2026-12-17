@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; child-src blob:; media-src blob: data:; img-src data: blob:; connect-src 'none'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>听讲 · 老师声音模拟器</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect fill='%2316483e' width='32' height='32' rx='9'/%3E%3Cpath d='M16 24L5 13M16 24L10 9M16 24V7M16 24L22 9M16 24L27 13' fill='none' stroke='%23fff9e5' stroke-linecap='round' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='24' r='2.2' fill='%23e89166'/%3E%3C/svg%3E">
+<style>@@STYLE@@</style></head>
+<body>
+@@ICONS@@
+<div class="wrap">
+<header>
+ <div class="identity"><svg class="mark"><use href="#i-logo"/></svg><span class="name">听讲</span><span class="vline"></span><span class="kicker">老师声音模拟器</span></div>
+ <nav aria-label="辅助功能">
+  <span class="secure"><i></i>本机离线</span>
+  <button id="habits" class="link"><svg class="ic"><use href="#i-book"/></svg>讲课习惯</button>
+  <button id="help" class="link" aria-label="使用说明"><svg class="ic"><use href="#i-guide"/></svg><span>使用说明</span></button>
+ </nav>
+</header>
+<main>
+ <noscript>请在浏览器中启用 JavaScript，然后重新打开此文件。</noscript>
+ <div class="studio">
+  <section class="editor block" aria-labelledby="editorTitle">
+   <div class="titleRow">
+    <h1 id="editorTitle"><label for="text">朗读内容</label></h1>
+    <div class="actions">
+     <button class="link muted" id="reading"><svg class="ic"><use href="#i-checktext"/></svg>检查读音</button>
+     <span class="vline"></span><button class="link muted" id="clear"><svg class="ic"><use href="#i-clear"/></svg><span>清空</span></button>
+    </div>
+   </div>
+   <div class="paper">
+    <textarea id="text" aria-describedby="hints" maxlength="240" rows="3" spellcheck="false" placeholder="在这里输入想让老师说的话，或选一句示例试试。">同学们好，今天咱们讲一个特别有意思的故事。</textarea>
+    <div class="paperEnd"><span id="hints">用标点控制语气，换行留出停顿</span><span class="counter"><b id="count">0</b> / 240</span></div>
+   </div>
+   <div class="examples" aria-label="填入例句"><span>例句</span>
+    <button data-example="0">课堂开场</button><button data-example="1">自问自答</button><button data-example="2">强调重点</button>
+   </div>
+   <div class="settings">
+    <div class="pace">
+     <div class="settingHead"><label for="rate">语速</label><button id="speedReset" title="恢复原速" aria-label="恢复原速"><span id="speedVal">1.00×</span><svg class="ic"><use href="#i-reset"/></svg></button></div>
+     <div class="range"><span>慢</span><input type="range" id="rate" min="80" max="120" step="5" value="100"><span>快</span></div>
+    </div>
+    <div class="quality"><div class="settingHead"><span id="qualityLabel">合成质量</span><small id="qualityTip"></small></div>
+     <div class="seg" role="group" aria-labelledby="qualityLabel"><button data-steps="4" aria-pressed="true">标准</button><button data-steps="7" aria-pressed="false">精细</button></div>
+    </div>
+   </div>
+   <div class="generateArea">
+    <button class="create" id="generate" disabled><svg class="ic"><use href="#i-wave"/></svg><span id="genText">正在打开模型文件…</span><kbd>⌘ <svg class="ic"><use href="#i-back"/></svg></kbd></button>
+    <div id="workBar" hidden><div class="progressBox"><div><span id="step" role="status">正在准备</span><span id="percent">0%</span></div><progress id="progress" value="0" max="100"></progress></div><button id="cancel"><svg class="ic"><use href="#i-stop"/></svg>取消</button></div>
+   </div>
+   <div role="alert" class="failure" id="error" hidden></div>
+  </section>
+  <aside class="voice block" aria-label="语气与录屏原声">
+   <div class="illustration">@@FAN@@<button type="button" id="look" aria-label="查看录屏中的折扇动作"><svg class="ic"><use href="#i-play"/></svg>原片观察</button></div>
+   <div class="voiceInner">
+    <div class="titleRow"><h2>讲课语气</h2><div class="tiny"><button id="compare" class="link">同句对比</button><span class="vline"></span><svg class="ic"><use href="#i-speaker"/></svg>试听原声</div></div>
+    <div id="profiles" role="group" aria-label="选择语气"></div>
+   </div>
+  </aside>
+ </div>
+ <section class="player" aria-label="合成语音播放器">
+  <div class="plTop">
+    <div class="take"><span class="ai">AI 合成</span><strong id="takeName">示例试听</strong><span id="takeInfo">日常讲解</span></div>
+    <div class="playerTools">
+     <button id="motion" class="link"><svg class="ic"><use href="#i-stage"/></svg>动作跟读</button>
+     <button id="recent" class="link"><svg class="ic"><use href="#i-clock"/></svg>本次记录<span id="amount" hidden></span></button>
+    </div>
+  </div>
+  <div class="transport">
+   <button id="play" class="mainPlay" aria-label="播放合成语音"><svg class="ic"><use href="#i-play"/></svg></button>
+   <div class="timeline">
+    <div class="waveHolder"><canvas id="wave"></canvas><input type="range" min="0" max="1000" step="1" id="seek" value="0" aria-label="调整播放进度"></div>
+    <div class="time"><span id="pos">00:00</span><span id="dur">00:00</span></div>
+   </div>
+   <a class="download" id="save" download="AI合成-课堂语音.wav"><svg class="ic"><use href="#i-save"/></svg>保存 WAV</a>
+  </div>
+  <div class="caption"><span id="spoken"></span><button id="reuse" hidden>填回编辑框</button></div>
+  <audio id="audio" preload="auto"></audio><audio id="reference" preload="none"></audio>
+ </section>
+ <footer><span>请在老师授权范围内使用，分享时注明 AI 合成。</span><button class="link" id="credits">模型与许可</button></footer>
+</main>
+</div>
+<dialog id="modal" aria-labelledby="dTitle">
+ <div class="dTop"><h2 id="dTitle"></h2><button id="close" aria-label="关闭"><svg class="ic"><use href="#i-close"/></svg></button></div>
+ <div id="dBody"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>

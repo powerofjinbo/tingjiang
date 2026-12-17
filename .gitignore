@@ -1,0 +1,14 @@
+/dist/
+*.zip
+*.wav
+*.mp4
+*.mov
+*.onnx
+*.bin
+*.safetensors
+*.html
+!app/shell.html
+*.pyc
+__pycache__/
+.DS_Store
+.env*

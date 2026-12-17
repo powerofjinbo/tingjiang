@@ -1,0 +1,39 @@
+听讲 · 老师声音模拟器
+本程序供用户在讲课者的授权范围内进行非商业学习与试听。录屏人物、录音和原片的授权独立于下列第三方软件和模型的许可。文件包含语音参考和原片节选，请妥善保管。
+
+ZipVoice-Distill · Chinese and English · Emilia
+Han Zhu, Wei Kang, Zengwei Yao, Liyong Guo, Fangjun Kuang, Zhaoqing Li, Weiji Zhuang, Long Lin, Daniel Povey (2025).
+ZipVoice: Fast and High-Quality Zero-Shot Text-to-Speech with Flow Matching.
+The pre-trained model is distributed under CC BY-NC. Noncommercial use only. Upstream code is Apache-2.0.
+https://huggingface.co/k2-fsa/ZipVoice#4-license
+https://github.com/k2-fsa/ZipVoice
+https://arxiv.org/abs/2506.13053
+
+ONNX assets courtesy of k2-fsa / sherpa-onnx contributors
+https://k2-fsa.github.io/sherpa/onnx/tts/zipvoice.html
+https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-zipvoice-distill-int8-zh-en-emilia.tar.bz2
+The int8 encoder, decoder and token table are repackaged for offline use. The reference features, text preprocessing, inference driver, gesture and audio controls are specific to this application.
+
+Vocos, Hubert Siuzdak / Charactr Inc. · MIT
+https://huggingface.co/charactr/vocos-mel-24khz
+https://github.com/k2-fsa/sherpa-onnx/releases/download/vocoder-models/vocos_24khz.onnx
+This edition stores large vocoder parameters in float16, converts them to float32 at runtime and reconstructs the signal with a local inverse STFT.
+
+ONNX Runtime Web 1.31.1 · Microsoft and contributors · MIT
+https://github.com/microsoft/onnxruntime
+The WASM build is embedded. Module exports and the module URL were adapted to run in a local dedicated worker.
+
+pinyin-pro 3.29.5 · MIT
+https://github.com/zh-lx/pinyin-pro
+The application adds context-specific pronunciation rules and manual tone overrides.
+
+CMU Pronouncing Dictionary · Carnegie Mellon University
+https://github.com/cmusphinx/cmudict
+Converted to a compact phoneme and syllable table with selected alternate pronunciations omitted.
+
+fflate 0.8.4 · MIT
+https://github.com/101arrowz/fflate
+
+Gesture illustration
+Shoulder, elbow, wrist, head and torso paths were extracted locally from the supplied lecture using MediaPipe Pose Landmarker, then smoothed and retargeted. Fold angles, frame-edge occlusion corrections and hand poses are authored for this drawing. The illustration uses approximate timing, not lip reconstruction.
+https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker
